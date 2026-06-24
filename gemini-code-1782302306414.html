@@ -1,0 +1,1083 @@
+<style>
+:root {
+  /* Paleta de cores baseada no tema escuro do Gemini */
+  --color-background-primary: #131314;
+  --color-background-secondary: #1e1e20;
+  --color-background-info: #004a77;
+  --color-background-success: #0f5223;
+  --color-text-primary: #e3e3e3;
+  --color-text-secondary: #c4c7c5;
+  --color-text-tertiary: #8e918f;
+  --color-text-info: #a8c7fa;
+  --color-text-success: #c4eed0;
+  --color-border-primary: #747775;
+  --color-border-secondary: #444746;
+  --color-border-tertiary: #444746;
+  
+  /* Tipografia e Bordas */
+  --font-sans: 'Google Sans', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  background: var(--color-background-primary); 
+  color: var(--color-text-primary); 
+  font-family: var(--font-sans); 
+  font-size: 14px; 
+  -webkit-font-smoothing: antialiased; 
+}
+
+.app { 
+  padding: 2rem; 
+  max-width: 900px; 
+  margin: 0 auto; 
+}
+
+/* TABS PRINCIPAIS */
+.tabs { 
+  display: flex; 
+  gap: 8px; 
+  margin-bottom: 2rem; 
+  flex-wrap: wrap; 
+  border-bottom: 1px solid var(--color-border-tertiary); 
+  padding-bottom: 12px; 
+}
+
+.tab { 
+  padding: 8px 16px; 
+  font-size: 14px; 
+  border-radius: var(--border-radius-xl); 
+  cursor: pointer; 
+  color: var(--color-text-secondary); 
+  background: transparent; 
+  white-space: nowrap; 
+  transition: all 0.2s ease; 
+  border: 1px solid transparent; 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+}
+
+.tab.active { 
+  background: var(--color-background-secondary); 
+  color: var(--color-text-info); 
+  font-weight: 500; 
+  border-color: var(--color-border-secondary); 
+}
+
+.tab:hover:not(.active) { 
+  background: var(--color-background-secondary); 
+  color: var(--color-text-primary); 
+}
+
+/* PAINEIS */
+.panel { display: none; animation: fadeIn 0.3s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(5px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+/* GRIDS E CAMPOS */
+.grid2 { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+  gap: 16px; 
+  margin-bottom: 16px; 
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+
+label { 
+  font-size: 13px; 
+  color: var(--color-text-secondary); 
+  font-weight: 500; 
+}
+
+/* INPUTS, SELECTS E TEXTAREA */
+select, input[type=text], textarea { 
+  width: 100%; 
+  padding: 12px 14px; 
+  font-size: 14px; 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: var(--border-radius-md); 
+  background: var(--color-background-primary); 
+  color: var(--color-text-primary); 
+  font-family: var(--font-sans); 
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; 
+  appearance: auto; 
+}
+
+select:focus, input:focus, textarea:focus { 
+  outline: none; 
+  border-color: var(--color-text-info); 
+  box-shadow: 0 0 0 1px var(--color-text-info); 
+}
+
+textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+/* TÍTULOS DE SEÇÃO */
+.section-title { 
+  font-size: 16px; 
+  font-weight: 500; 
+  color: var(--color-text-primary); 
+  margin: 2.5rem 0 1rem; 
+  padding-bottom: 8px; 
+  border-bottom: 1px solid var(--color-border-tertiary); 
+}
+
+/* TOGGLES E CHECKBOXES */
+.toggle-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 12px 16px; 
+  border: 1px solid var(--color-border-tertiary); 
+  border-radius: var(--border-radius-md); 
+  cursor: pointer; 
+  background: var(--color-background-secondary); 
+  transition: background 0.2s; 
+}
+
+.toggle-row:hover { background: #2a2b2f; }
+.toggle-row input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-text-info); }
+.toggle-row span { font-size: 14px; }
+
+.toggles-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 12px; 
+  margin-bottom: 16px; 
+}
+
+/* CORES E DICAS */
+.color-dot { 
+  width: 16px; 
+  height: 16px; 
+  border-radius: 50%; 
+  display: inline-block; 
+  border: 1px solid rgba(255,255,255,0.2); 
+  flex-shrink: 0; 
+}
+.color-select { display: flex; align-items: center; gap: 12px; }
+.color-select select { flex: 1; }
+.hint { font-size: 12px; color: var(--color-text-tertiary); margin-top: 4px; }
+
+/* ÁREA DE OUTPUT E BOTÕES */
+.output-area { 
+  background: var(--color-background-secondary); 
+  border: 1px solid var(--color-border-tertiary); 
+  border-radius: var(--border-radius-lg); 
+  padding: 1.25rem 1.5rem; 
+  font-size: 14px; 
+  line-height: 1.6; 
+  color: var(--color-text-primary); 
+  min-height: 120px; 
+  white-space: pre-wrap; 
+  word-break: break-word; 
+  margin-bottom: 16px; 
+  font-family: monospace; 
+}
+
+.btn-gen { 
+  padding: 12px 24px; 
+  background: var(--color-text-info); 
+  border: none; 
+  border-radius: var(--border-radius-xl); 
+  font-size: 14px; 
+  font-weight: 500; 
+  cursor: pointer; 
+  color: #041e49; 
+  width: 100%; 
+  transition: opacity 0.2s; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  gap: 8px; 
+}
+.btn-gen:hover { opacity: 0.9; }
+
+.btn-copy { 
+  padding: 8px 16px; 
+  background: transparent; 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: var(--border-radius-xl); 
+  font-size: 13px; 
+  cursor: pointer; 
+  color: var(--color-text-primary); 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  transition: background 0.2s; 
+}
+.btn-copy:hover { background: var(--color-background-secondary); }
+
+.output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.output-label { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+
+/* LINHAS DE ATIVAÇÃO */
+.enable-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 14px 16px; 
+  background: var(--color-background-secondary); 
+  border-radius: var(--border-radius-md); 
+  margin-bottom: 16px; 
+  border: 1px solid var(--color-border-tertiary); 
+}
+.enable-row input { width: 18px; height: 18px; accent-color: var(--color-text-info); cursor: pointer; }
+.enable-row span { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.disabled { opacity: 0.4; pointer-events: none; filter: grayscale(100%); }
+
+/* SUBTABS */
+.subtabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.subtab { 
+  padding: 8px 16px; 
+  font-size: 13px; 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: var(--border-radius-xl); 
+  cursor: pointer; 
+  color: var(--color-text-secondary); 
+  background: transparent; 
+  white-space: nowrap; 
+  transition: all 0.2s; 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+}
+.subtab.active { 
+  background: var(--color-text-info); 
+  color: #041e49; 
+  font-weight: 500; 
+  border-color: var(--color-text-info); 
+}
+.subtab:hover:not(.active) { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.subpanel { display: none; animation: fadeIn 0.3s ease; }
+.subpanel.active { display: block; }
+
+/* CHIPS DE INFORMAÇÃO */
+.info-chip { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px; 
+  padding: 6px 12px; 
+  background: var(--color-background-info); 
+  color: var(--color-text-info); 
+  border-radius: var(--border-radius-xl); 
+  font-size: 12px; 
+  font-weight: 500; 
+  margin-bottom: 16px; 
+}
+</style>
+
+<div class="app">
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('cena',event)"><i class="ti ti-photo" aria-hidden="true"></i> Cena</div>
+  <div class="tab" onclick="switchTab('personagem',event)"><i class="ti ti-user" aria-hidden="true"></i> Personagem</div>
+  <div class="tab" onclick="switchTab('carro',event)"><i class="ti ti-car" aria-hidden="true"></i> Carro</div>
+  <div class="tab" onclick="switchTab('pecas',event)"><i class="ti ti-tool" aria-hidden="true"></i> Peças</div>
+  <div class="tab" onclick="switchTab('camera',event)"><i class="ti ti-camera" aria-hidden="true"></i> Câmera</div>
+  <div class="tab" onclick="switchTab('luz',event)"><i class="ti ti-bulb" aria-hidden="true"></i> Iluminação</div>
+  <div class="tab" onclick="switchTab('prompt',event)"><i class="ti ti-wand" aria-hidden="true"></i> Gerar Prompt</div>
+</div>
+
+<div id="panel-cena" class="panel active">
+  <div class="section-title">Tipo de ambiente</div>
+  <div class="subtabs">
+    <div class="subtab active" onclick="switchSubtab('externo',event)"><i class="ti ti-building" aria-hidden="true"></i> Ambiente externo</div>
+    <div class="subtab" onclick="switchSubtab('oficina',event)"><i class="ti ti-tools" aria-hidden="true"></i> Oficina / Loja</div>
+  </div>
+
+  <div id="subpanel-externo" class="subpanel active">
+    <div class="grid2">
+      <div class="field"><label>Tipo de ambiente</label>
+        <select id="env-type">
+          <option value="">— selecionar —</option>
+          <option value="urban street in São Paulo, Brazil, with brutalist architecture and local urban texture">Rua urbana (São Paulo)</option>
+          <option value="Rio de Janeiro street scene with colonial buildings and mosaic sidewalks">Rua urbana (Rio de Janeiro)</option>
+          <option value="Brazilian coastal town street with palm trees and local architecture">Cidade litorânea</option>
+          <option value="Brazilian countryside road with cerrado vegetation and red clay soil">Estrada rural / Cerrado</option>
+          <option value="Brazilian tropical forest road surrounded by lush Atlantic Forest vegetation">Mata Atlântica</option>
+          <option value="modern Brazilian shopping center parking area with contemporary architecture">Estacionamento shopping</option>
+          <option value="Brazilian gas station with local aesthetic">Posto de combustível</option>
+          <option value="industrial warehouse district in Brazil with exposed concrete walls">Distrito industrial</option>
+          <option value="residential neighborhood in Brazil, upper-middle class houses with tropical garden">Bairro residencial nobre</option>
+          <option value="Brazilian beach parking area with coconut trees and tropical vegetation">Área de praia</option>
+          <option value="modern office building complex in Brazil with glass facade">Centro empresarial</option>
+          <option value="narrow colonial cobblestone street in a Brazilian historic city center">Centro histórico</option>
+        </select>
+      </div>
+      <div class="field"><label>Período do dia</label>
+        <select id="time-of-day">
+          <option value="golden hour sunrise">Amanhecer (golden hour)</option>
+          <option value="morning daylight">Manhã</option>
+          <option value="midday harsh sunlight">Meio-dia</option>
+          <option value="late afternoon golden light">Final da tarde</option>
+          <option value="blue hour sunset">Blue hour (pôr do sol)</option>
+          <option value="dusk, twilight">Crepúsculo</option>
+          <option value="nighttime, artificial lighting">Noite</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Clima</label>
+        <select id="weather">
+          <option value="clear sky, sunny">Ensolarado</option>
+          <option value="partly cloudy sky">Parcialmente nublado</option>
+          <option value="overcast sky, diffused light">Nublado / Difuso</option>
+          <option value="light rain, wet asphalt reflections">Chuva leve / Asfalto molhado</option>
+          <option value="heavy tropical rain">Chuva forte (tropical)</option>
+          <option value="after rain, wet surfaces, misty atmosphere">Após a chuva</option>
+          <option value="foggy morning atmosphere">Névoa matinal</option>
+          <option value="humid tropical haze">Calor úmido / Bruma</option>
+        </select>
+      </div>
+      <div class="field"><label>Espaço negativo</label>
+        <select id="negative-space">
+          <option value="with intentional negative space integrated into the composition">Integrado à composição</option>
+          <option value="with generous negative space on the right side of the frame">Lado direito</option>
+          <option value="with generous negative space on the left side of the frame">Lado esquerdo</option>
+          <option value="with negative space above, open sky composition">Acima (céu aberto)</option>
+          <option value="with subtle negative space balancing the scene">Sutil / Equilibrado</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="subpanel-oficina" class="subpanel">
+    <div class="section-title" style="margin-top:0">Estilo da oficina</div>
+    <div class="subtabs" style="margin-bottom:1rem">
+      <div class="subtab active" onclick="switchOficinaType('tradicional',event)">Tradicional brasileira</div>
+      <div class="subtab" onclick="switchOficinaType('moderna',event)">Loja moderna (Autoglass/Autostrada)</div>
+    </div>
+
+    <div id="oficina-tradicional">
+      <div class="info-chip"><i class="ti ti-map-pin" aria-hidden="true"></i> Oficina de bairro</div>
+      <div class="grid2">
+        <div class="field"><label>Localização / Bairro</label>
+          <select id="of-trad-loc">
+            <option value="a traditional Brazilian neighborhood auto repair shop, working-class district, concrete block walls, worn floor tiles">Bairro popular / Periferia</option>
+            <option value="a mid-size Brazilian neighborhood garage, semi-commercial street, mixed residential and commercial area">Bairro misto / Comercial</option>
+            <option value="a roadside auto repair shop on a Brazilian highway service road, truck stop area">Beira de estrada / Rodovia</option>
+            <option value="a traditional auto body shop in a Brazilian industrial district, large open bay doors">Distrito industrial / Funilaria</option>
+          </select>
+        </div>
+        <div class="field"><label>Ambiente interno / externo</label>
+          <select id="of-trad-inout">
+            <option value="interior of the shop, inside the repair bay">Interior da oficina</option>
+            <option value="exterior forecourt of the shop, entrance area with cars parked outside">Entrada / Fachada</option>
+            <option value="partially open bay, inside but with open large garage doors showing the street outside">Porta aberta (dentro + fora)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Características do espaço</label>
+          <select id="of-trad-details">
+            <option value="with a vehicle raised on a hydraulic lift, tools hanging on the wall, cluttered authentic workshop atmosphere">Com elevador hidráulico, ferramentas na parede</option>
+            <option value="with cars parked at ground level being serviced, no lift, tools and parts on the floor and shelves">Carros no chão (sem elevador), peças em volta</option>
+            <option value="with an inspection pit in the floor, mechanic working underneath the vehicle">Com fossa / Mecânico embaixo do carro</option>
+            <option value="with the car parked on a flat floor, open hood, mechanic standing beside">Carro no chão, capô aberto</option>
+          </select>
+        </div>
+        <div class="field"><label>Estado / Atmosfera</label>
+          <select id="of-trad-mood">
+            <option value="authentic worn atmosphere, oil stains on the floor, real working shop feel">Autêntica / Desgastada / Real</option>
+            <option value="busy workshop, several cars, mechanics working in the background">Movimentada / Vários carros</option>
+            <option value="quiet morning atmosphere, one car being serviced, calm environment">Tranquila / Início do dia</option>
+            <option value="late afternoon atmosphere, warm light, end of workday feel">Final do expediente / Luz quente</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="oficina-moderna" style="display:none">
+      <div class="info-chip" style="background:var(--color-background-success);color:var(--color-text-success)"><i class="ti ti-building-store" aria-hidden="true"></i> Loja Autoglass / Autostrada</div>
+      <div class="grid2">
+        <div class="field"><label>Área da loja</label>
+          <select id="of-mod-area">
+            <option value="modern Brazilian automotive service store interior, clean polished concrete floor, organized and bright, no vehicle lifts, cars serviced at ground level">Área de serviço (sem elevadores)</option>
+            <option value="modern automotive store reception and waiting area, contemporary design, clean lines, professional Brazilian retail environment">Recepção / Sala de espera</option>
+            <option value="modern automotive store parts display area, organized shelves with auto parts, clean retail environment">Área de exposição de peças</option>
+            <option value="modern automotive store exterior facade, contemporary architecture, clean signage area without logos visible, organized parking area in front">Fachada externa / Estacionamento</option>
+            <option value="modern automotive store service bay entrance, wide drive-in door, clean floor markings, professional environment">Entrada da baía de serviço</option>
+          </select>
+        </div>
+        <div class="field"><label>Iluminação da loja</label>
+          <select id="of-mod-light">
+            <option value="bright even LED lighting throughout, professional commercial lighting">LED uniforme / Iluminação comercial</option>
+            <option value="mix of natural light from large windows and artificial overhead lighting">Misto natural + artificial</option>
+            <option value="dramatic accent lighting on the vehicle, darker ambient surroundings">Luz de destaque no carro</option>
+            <option value="morning natural light coming through large glass facade">Luz natural da manhã (fachada de vidro)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Acabamento / Estilo do espaço</label>
+          <select id="of-mod-finish">
+            <option value="clean polished concrete floor, white painted walls, organized tool stations, modern professional aesthetic">Piso polido, paredes brancas, organizado</option>
+            <option value="contemporary retail aesthetic, glossy floor, modern fixtures, spotless environment">Estilo varejo contemporâneo / Brilhante</option>
+            <option value="industrial modern style, exposed ceiling, clean organized space with blue accent details">Industrial moderno, detalhes azuis, teto exposto</option>
+          </select>
+        </div>
+        <div class="field"><label>Movimento / Atmosfera</label>
+          <select id="of-mod-mood">
+            <option value="professional and calm atmosphere, one technician working on a car at ground level">Profissional / Tranquilo, um técnico</option>
+            <option value="busy but organized service environment, multiple technicians, efficient workflow">Movimentado / Organizado, vários técnicos</option>
+            <option value="clean empty bay, car as the hero of the scene, no people">Baía vazia, carro em destaque</option>
+            <option value="customer interaction scene, customer and attendant near the vehicle">Cena de atendimento ao cliente</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Espaço negativo (oficina)</div>
+    <div class="grid2">
+      <div class="field"><label>Espaço negativo</label>
+        <select id="of-neg-space">
+          <option value="with intentional negative space integrated into the composition">Integrado à composição</option>
+          <option value="with generous negative space on the right side of the frame">Lado direito</option>
+          <option value="with generous negative space on the left side of the frame">Lado esquerdo</option>
+          <option value="with subtle negative space balancing the scene">Sutil / Equilibrado</option>
+        </select>
+      </div>
+      <div class="field"><label>Elemento azul integrado</label>
+        <select id="of-blue">
+          <option value="with subtle blue accents naturally integrated into the environment">Sutil no ambiente</option>
+          <option value="with blue toned shadows and cool fill light">Sombras azuladas</option>
+          <option value="with a blue neon or LED light source visible in the scene">Neon / LED azul</option>
+          <option value="with blue tool cabinet or equipment visible in the background">Armário / Equipamento azul ao fundo</option>
+          <option value="with blue clothing detail on a technician or bystander">Detalhe de roupa azul (técnico)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="ext-blue-section">
+    <div class="section-title">Detalhes de marca / Elementos azuis</div>
+    <div class="grid2">
+      <div class="field"><label>Elemento azul integrado</label>
+        <select id="blue-detail">
+          <option value="with subtle blue accents naturally integrated into the environment">Sutil no ambiente</option>
+          <option value="with a blue architectural element visible in the background">Elemento arquitetônico</option>
+          <option value="with blue reflections on wet surfaces">Reflexo em superfície molhada</option>
+          <option value="with blue toned shadows and cool fill light">Sombras azuladas</option>
+          <option value="with a blue neon or LED light source visible in the scene">Neon / LED azul</option>
+          <option value="with blue signage naturally integrated without logos or text">Sinalização azul (sem texto/logo)</option>
+          <option value="with blue clothing detail on a bystander">Detalhe de roupa azul (figurante)</option>
+        </select>
+      </div>
+      <div class="field"><label>Intensidade do detalhe azul</label>
+        <select id="blue-intensity">
+          <option value="subtly, barely noticeable">Muito sutil</option>
+          <option value="moderately prominent">Moderado</option>
+          <option value="prominently featured">Destacado</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-personagem" class="panel">
+  <div class="enable-row">
+    <input type="checkbox" id="char-enable" onchange="toggleEl('char-fields',this)" checked>
+    <span>Incluir personagem na cena</span>
+  </div>
+  <div id="char-fields">
+    <div class="grid2">
+      <div class="field"><label>Gênero</label>
+        <select id="char-gender">
+          <option value="man">Homem</option>
+          <option value="woman">Mulher</option>
+          <option value="person (gender-neutral)">Neutro / Não-binário</option>
+        </select>
+      </div>
+      <div class="field"><label>Faixa etária</label>
+        <select id="char-age">
+          <option value="young adult, approximately 22-28 years old">Jovem adulto (22–28)</option>
+          <option value="adult, approximately 30-40 years old">Adulto (30–40)</option>
+          <option value="middle-aged, approximately 40-55 years old">Meia-idade (40–55)</option>
+          <option value="mature adult, approximately 55-70 years old">Maduro (55–70)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Biótipo / Corpo</label>
+        <select id="char-body">
+          <option value="lean athletic build">Magro / Atlético</option>
+          <option value="average build, everyday person physique">Físico comum / Médio</option>
+          <option value="stocky, sturdy build">Robusto / Forte</option>
+          <option value="plus-size, full-figured">Plus size / Cheio</option>
+          <option value="slim, slender build">Esbelto</option>
+        </select>
+      </div>
+      <div class="field"><label>Tom de pele</label>
+        <select id="char-skin">
+          <option value="light skin tone, typical Brazilian southern heritage">Claro (sul do Brasil)</option>
+          <option value="medium brown skin tone, mixed-race Brazilian appearance">Moreno claro (miscigenado)</option>
+          <option value="warm brown skin tone, typical Afro-Brazilian appearance">Moreno pardo</option>
+          <option value="dark brown skin tone, Afro-Brazilian">Afro-brasileiro / Pele escura</option>
+          <option value="olive skin tone, Mediterranean or indigenous Brazilian features">Oliváceo / Traços indígenas</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Aparência / Estilo facial</label>
+        <select id="char-look">
+          <option value="natural everyday look, real person appearance, not model-like">Aparência natural / Pessoa real</option>
+          <option value="rugged, weathered face with character">Rosto marcado / Com caráter</option>
+          <option value="friendly, approachable face">Simpático / Acessível</option>
+          <option value="professional, clean-cut appearance">Profissional / Bem-cuidado</option>
+          <option value="casual, relaxed demeanor">Casual / Descontraído</option>
+        </select>
+      </div>
+      <div class="field"><label>Cabelo</label>
+        <select id="char-hair">
+          <option value="short straight hair">Curto liso</option>
+          <option value="short curly hair">Curto cacheado</option>
+          <option value="natural afro hair">Cabelo afro natural</option>
+          <option value="medium length wavy hair">Médio ondulado</option>
+          <option value="long straight hair">Longo liso</option>
+          <option value="long curly hair">Longo cacheado</option>
+          <option value="shaved head, bald or nearly bald">Raspado / Careca</option>
+          <option value="dreadlocks">Dreadlocks</option>
+          <option value="gray hair, natural aging">Grisalho / Cabelo branco</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-title">Roupa</div>
+    <div class="grid2">
+      <div class="field"><label>Estilo de roupa</label>
+        <select id="char-clothes-style">
+          <option value="casual everyday Brazilian clothing">Casual cotidiano</option>
+          <option value="smart casual, business casual attire">Smart casual</option>
+          <option value="professional business attire">Social / Executivo</option>
+          <option value="sporty athletic wear">Esportivo</option>
+          <option value="streetwear urban style">Streetwear urbano</option>
+          <option value="mechanic workwear uniform, navy blue or gray coveralls">Uniforme de mecânico / Macacão</option>
+          <option value="automotive technician uniform, polo shirt and work pants">Uniforme de técnico automotivo</option>
+          <option value="beach casual, summer wear">Praia / Verão casual</option>
+        </select>
+      </div>
+      <div class="field"><label>Cor principal da roupa</label>
+        <select id="char-clothes-color">
+          <option value="white clothing">Branca</option>
+          <option value="black clothing">Preta</option>
+          <option value="navy blue clothing">Azul marinho</option>
+          <option value="medium blue clothing">Azul</option>
+          <option value="gray clothing">Cinza</option>
+          <option value="beige or khaki clothing">Bege / Cáqui</option>
+          <option value="earthy tones clothing, brown or olive">Tons terrosos</option>
+          <option value="colorful mixed pattern clothing">Estampado / Colorido</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Pose / Ação</label>
+        <select id="char-pose">
+          <option value="standing naturally beside the vehicle">Em pé natural ao lado do veículo</option>
+          <option value="leaning casually against the car">Apoiado no carro</option>
+          <option value="entering or exiting the vehicle">Entrando / Saindo do carro</option>
+          <option value="sitting in the driver's seat, visible through window">Sentado no carro</option>
+          <option value="walking toward the camera in the foreground">Caminhando em direção à câmera</option>
+          <option value="looking at their phone, distracted">Olhando o celular</option>
+        </select>
+      </div>
+      <div class="field"><label>Expressão</label>
+        <select id="char-expression">
+          <option value="neutral, confident expression">Neutro / Confiante</option>
+          <option value="subtle smile, relaxed">Sorriso sutil</option>
+          <option value="focused, serious expression">Sério / Focado</option>
+          <option value="candid, caught in motion">Candidato / Em movimento</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-carro" class="panel">
+  <div class="enable-row">
+    <input type="checkbox" id="car-enable" onchange="toggleCar()" checked>
+    <span>Incluir carro na cena</span>
+  </div>
+  <div id="car-fields">
+    <div class="grid2">
+      <div class="field"><label>Marca</label>
+        <select id="car-brand">
+          <option value="">— selecionar —</option>
+          <option value="Volkswagen">Volkswagen</option>
+          <option value="Chevrolet">Chevrolet</option>
+          <option value="Fiat">Fiat</option>
+          <option value="Toyota">Toyota</option>
+          <option value="Honda">Honda</option>
+          <option value="Hyundai">Hyundai</option>
+          <option value="Renault">Renault</option>
+          <option value="Jeep">Jeep</option>
+          <option value="Ford">Ford</option>
+          <option value="Nissan">Nissan</option>
+          <option value="Peugeot">Peugeot</option>
+          <option value="Citroën">Citroën</option>
+          <option value="BMW">BMW</option>
+          <option value="Mercedes-Benz">Mercedes-Benz</option>
+          <option value="Audi">Audi</option>
+          <option value="Mitsubishi">Mitsubishi</option>
+          <option value="Kia">Kia</option>
+        </select>
+      </div>
+      <div class="field"><label>Modelo</label>
+        <input type="text" id="car-model" placeholder="Ex: Polo, Onix, Compass...">
+        <span class="hint">Use o nome real do modelo</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Ano</label>
+        <select id="car-year">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+          <option value="2019">2019</option>
+          <option value="2018">2018</option>
+        </select>
+      </div>
+      <div class="field"><label>Tipo de carroceria</label>
+        <select id="car-body-type">
+          <option value="sedan">Sedan</option>
+          <option value="hatchback">Hatchback</option>
+          <option value="SUV">SUV</option>
+          <option value="pickup truck">Picape</option>
+          <option value="station wagon">Station Wagon</option>
+          <option value="crossover">Crossover</option>
+          <option value="minivan">Minivan</option>
+          <option value="coupe">Coupé</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-title">Cor do veículo</div>
+    <div class="grid2">
+      <div class="field"><label>Cor</label>
+        <div class="color-select">
+          <span class="color-dot" id="car-color-dot" style="background:#1a3a6b"></span>
+          <select id="car-color" onchange="updateColorDot()">
+            <option value="deep navy blue" data-hex="#1a3a6b">Azul marinho</option>
+            <option value="medium blue" data-hex="#2563eb">Azul</option>
+            <option value="light sky blue" data-hex="#7eb8f7">Azul claro</option>
+            <option value="dark midnight blue" data-hex="#0f1f3d">Azul escuro</option>
+            <option value="glossy black" data-hex="#1a1a1a">Preto</option>
+            <option value="pearl white" data-hex="#f5f5f5">Branco</option>
+            <option value="metallic silver" data-hex="#b0b8c1">Prata</option>
+            <option value="dark gun metal gray" data-hex="#4a4f54">Chumbo</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Acabamento</label>
+        <select id="car-finish">
+          <option value="metallic paint finish">Metálico</option>
+          <option value="pearlescent paint finish">Perolado</option>
+          <option value="matte paint finish">Fosco</option>
+          <option value="glossy solid paint finish">Sólido brilhante</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Posição na cena</label>
+        <select id="car-position">
+          <option value="parked in the foreground, three-quarter front view">Primeiro plano, 3/4 frontal</option>
+          <option value="parked, side profile view">Perfil lateral</option>
+          <option value="parked, rear three-quarter view">3/4 traseiro</option>
+          <option value="driving toward camera on the road">Em movimento, vindo de frente</option>
+          <option value="driving away from camera">Em movimento, indo embora</option>
+          <option value="parked in the background, supporting role">Segundo plano (suporte)</option>
+        </select>
+      </div>
+      <div class="field"><label>Estado do veículo</label>
+        <select id="car-state">
+          <option value="clean, well-maintained, showroom condition">Limpo / Impecável</option>
+          <option value="slightly dusty, everyday use condition">Levemente sujo / Uso cotidiano</option>
+          <option value="wet from rain, with water drops on the surface">Molhado / Com gotas de chuva</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-title">Placa do veículo</div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Texto na placa</label>
+      <select id="car-plate" onchange="updatePlateBadge()">
+        <option value="no visible license plate, no logos, no badges, no text on the vehicle exterior">Sem texto (placa limpa / genérica)</option>
+        <option value="with a license plate reading AUTOGLASS, clearly visible" data-brand="AUTOGLASS">Placa AUTOGLASS</option>
+        <option value="with a license plate reading AUTOSTRADA, clearly visible" data-brand="AUTOSTRADA">Placa AUTOSTRADA</option>
+      </select>
+      <span class="hint">Preview: <span id="plate-preview" style="font-size:11px;font-weight:700;letter-spacing:0.08em;background:#1a3a6b;color:#fff;padding:2px 8px;border-radius:3px;display:none"></span><span id="plate-none" style="font-size:11px;color:var(--color-text-tertiary)">sem texto na placa</span></span>
+    </div>
+  </div>
+</div>
+
+<div id="panel-pecas" class="panel">
+  <div class="section-title">Peças automotivas Autoglass / Autostrada</div>
+  <div class="enable-row">
+    <input type="checkbox" id="parts-enable" onchange="toggleEl('parts-fields',this)">
+    <span>Incluir peças na cena</span>
+  </div>
+  <div id="parts-fields" class="disabled">
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px">Selecione as peças que devem aparecer na cena:</p>
+    <div class="toggles-grid">
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="automotive windshield or car glass panel displayed as product"><span>🪟 Vidros automotivos</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car bumper (front or rear) displayed as product"><span>🚗 Parachoques</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car front grille displayed as product"><span>⬛ Grades frontais</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car trim and molding pieces displayed as product"><span>🔲 Molduras</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car side mirror or rearview mirror displayed as product"><span>🪞 Retrovisores</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car headlights, taillights or LED lighting units displayed as product"><span>💡 Iluminação automotiva</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="windshield wiper blades displayed as product"><span>🌧 Palhetas / Limpadores</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="automotive rubber seals and weatherstripping displayed as product"><span>⭕ Borrachas / Vedações</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="automotive fluid reservoir (washer, coolant) displayed as product"><span>🧴 Reservatórios</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="engine cooling system parts (radiator, hoses, thermostat) displayed as product"><span>🌡 Arrefecimento</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car air conditioning and climate control parts displayed as product"><span>❄️ Climatização / AC</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car body panel, fender or sheet metal part displayed as product"><span>🔧 Latarias / Painéis</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="car finishing trim and interior exterior detail parts displayed as product"><span>✨ Acabamentos</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="automotive cleaning products and hygienizers displayed as product"><span>🧹 Higienizadores</span></label>
+      <label class="toggle-row"><input type="checkbox" class="part-item" value="automotive air filter and cabin filter displayed as product"><span>🌬 Filtros automotivos</span></label>
+    </div>
+    <div class="field" style="margin-top:4px;margin-bottom:12px">
+      <label>Disposição das peças</label>
+      <select id="parts-arrangement">
+        <option value="parts neatly arranged in the foreground of the scene">Primeiro plano organizado</option>
+        <option value="parts naturally scattered around the vehicle">Em torno do carro, naturalmente</option>
+        <option value="parts on a shelf or rack in the background">Prateleira ao fundo</option>
+        <option value="mechanic holding or working with the parts">Mecânico segurando / trabalhando</option>
+      </select>
+    </div>
+    <div class="section-title">Peça personalizada</div>
+    <div class="field">
+      <label>Descreva uma peça fora da lista</label>
+      <textarea id="parts-custom" placeholder="Ex: calota cromada de roda aro 15, defletor de capô personalizado..."></textarea>
+      <span class="hint">Escreva em português — o app traduz automaticamente para o prompt em inglês</span>
+    </div>
+  </div>
+</div>
+
+<div id="panel-camera" class="panel">
+  <div class="grid2">
+    <div class="field"><label>Tipo de câmera / Sensor</label>
+      <select id="cam-type">
+        <option value="shot on a full-frame DSLR camera">DSLR full-frame</option>
+        <option value="shot on a medium format camera">Câmera de médio formato</option>
+        <option value="shot on a high-end mirrorless camera">Mirrorless profissional</option>
+        <option value="shot on a cinema camera, film look">Câmera de cinema</option>
+        <option value="analog film photography look, 35mm film grain">Analógica / 35mm</option>
+        <option value="large format photography, tack-sharp detail">Large format / Grande detalhe</option>
+      </select>
+    </div>
+    <div class="field"><label>Lente / Distância focal</label>
+      <select id="cam-lens">
+        <option value="wide angle lens, 24mm">Grande angular (24mm)</option>
+        <option value="standard lens, 35mm">Normal (35mm)</option>
+        <option value="portrait lens, 50mm">Cinquenta (50mm)</option>
+        <option value="short telephoto, 85mm">Retrato (85mm)</option>
+        <option value="telephoto lens, 135mm">Teleobjetiva (135mm)</option>
+        <option value="long telephoto lens, 200mm">Tele longa (200mm)</option>
+        <option value="macro lens, extreme detail">Macro / Detalhe extremo</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Abertura / Profundidade de campo</label>
+      <select id="cam-aperture">
+        <option value="shallow depth of field, f/1.4 bokeh background">Raso / Bokeh intenso (f/1.4)</option>
+        <option value="medium depth of field, f/2.8">Médio (f/2.8)</option>
+        <option value="moderate depth of field, f/4">Moderado (f/4)</option>
+        <option value="deep focus, f/8, everything sharp">Tudo em foco (f/8)</option>
+        <option value="landscape aperture, f/11, maximum depth of field">Paisagem (f/11)</option>
+      </select>
+    </div>
+    <div class="field"><label>Ângulo de câmera</label>
+      <select id="cam-angle">
+        <option value="eye level, straight on shot">Na altura dos olhos</option>
+        <option value="low angle, camera looking up">Contra-plongée (câmera baixa)</option>
+        <option value="slightly elevated, high angle shot">Plongée leve (câmera alta)</option>
+        <option value="bird's eye view, aerial perspective">Vista aérea / Drone</option>
+        <option value="worm's eye view, extreme low angle">Plongée extremo (rés do chão)</option>
+        <option value="dutch angle, slight camera tilt">Ângulo holandês (inclinada)</option>
+        <option value="over the shoulder perspective">Por cima do ombro</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Enquadramento</label>
+      <select id="cam-frame">
+        <option value="wide establishing shot">Plano aberto / Estabelecimento</option>
+        <option value="medium shot, subject from waist up">Plano médio (da cintura)</option>
+        <option value="full body shot">Plano inteiro / Corpo todo</option>
+        <option value="close-up, face or detail fill frame">Close-up / Detalhe em cena</option>
+        <option value="extreme close-up, macro detail">Extremo close / Ultra-detalhe</option>
+        <option value="three-quarter composition">Composição 3/4</option>
+        <option value="environmental portrait, subject in context">Retrato ambiental</option>
+      </select>
+    </div>
+    <div class="field"><label>Movimento de câmera (sensação)</label>
+      <select id="cam-motion">
+        <option value="static shot, tripod-steady">Estático / Tripé</option>
+        <option value="slight handheld feel, subtle motion blur">Leve câmera na mão</option>
+        <option value="panning shot, motion blur on background">Panning (blur no fundo)</option>
+        <option value="tracking shot feeling, parallel to subject">Acompanhamento lateral</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="panel-luz" class="panel">
+  <div class="grid2">
+    <div class="field"><label>Tipo de iluminação</label>
+      <select id="light-type" onchange="updateLightUI()">
+        <option value="natural outdoor lighting">Natural exterior</option>
+        <option value="studio lighting setup">Estúdio</option>
+        <option value="mixed natural and artificial lighting">Mista (natural + artificial)</option>
+        <option value="artificial streetlight and urban lighting">Artificial urbana (noturna)</option>
+      </select>
+    </div>
+    <div class="field"><label>Temperatura de cor</label>
+      <select id="light-temp">
+        <option value="warm golden light temperature, 3200K">Quente / Dourado (3200K)</option>
+        <option value="neutral daylight temperature, 5500K">Neutro / Luz do dia (5500K)</option>
+        <option value="cool blue daylight, 6500K">Frio / Azulado (6500K)</option>
+        <option value="mixed warm and cool contrast lighting">Contraste quente + frio</option>
+      </select>
+    </div>
+  </div>
+  <div id="studio-section" style="display:none" class="section-title">Configuração de estúdio</div>
+  <div id="studio-fields" style="display:none">
+    <div class="grid2">
+      <div class="field"><label>Esquema de luz</label>
+        <select id="studio-scheme">
+          <option value="three-point studio lighting setup">3 pontos clássico</option>
+          <option value="Rembrandt lighting setup">Rembrandt</option>
+          <option value="beauty dish softbox lighting">Beauty dish / Softbox</option>
+          <option value="hard dramatic single light source">Luz dura single (dramático)</option>
+          <option value="high-key even studio lighting">High-key / Uniforme</option>
+          <option value="low-key dark dramatic studio lighting">Low-key / Sombras dramáticas</option>
+        </select>
+      </div>
+      <div class="field"><label>Fundo de estúdio</label>
+        <select id="studio-bg">
+          <option value="clean white seamless background">Fundo branco infinito</option>
+          <option value="dark gradient background, charcoal">Fundo escuro / Carvão</option>
+          <option value="textured industrial studio background">Fundo industrial texturizado</option>
+          <option value="outdoor location with studio lighting augmentation">Locação externa com luz de estúdio</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Luz de contorno (rimlight)</label>
+      <select id="rimlight">
+        <option value="">Sem rimlight</option>
+        <option value="with a subtle white rim light separating subject from background">Branca / Sutil</option>
+        <option value="with a strong white rim light creating a halo effect">Branca / Forte</option>
+        <option value="with a vibrant blue rimlight accentuating the subject edges">Azul vibrante</option>
+        <option value="with a cold blue-white rimlight on the subject">Azul frio</option>
+        <option value="with a warm orange-gold rimlight from the side">Laranja dourado</option>
+        <option value="with a dramatic two-tone rimlight, warm and cold sides">Dois tons (quente + frio)</option>
+      </select>
+    </div>
+    <div class="field"><label>Qualidade da luz principal</label>
+      <select id="light-quality">
+        <option value="hard directional light with defined shadows">Dura / Direcional / Sombras definidas</option>
+        <option value="soft diffused light with gentle shadows">Suave / Difusa / Sombras leves</option>
+        <option value="dramatic high contrast lighting">Alto contraste / Dramático</option>
+        <option value="cinematic moody lighting">Cinematográfica / Mood</option>
+        <option value="flat even lighting, editorial style">Plana / Editorial</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Reflexos e brilhos</label>
+      <select id="light-flare">
+        <option value="">Sem efeito especial</option>
+        <option value="with subtle lens flare from the light source">Lens flare sutil</option>
+        <option value="with anamorphic lens flare streaks">Flare anamórfico</option>
+        <option value="with reflections on the car body paint">Reflexos na lataria do carro</option>
+        <option value="with wet surface reflections on the ground">Reflexos no chão molhado</option>
+        <option value="with god rays through foliage or atmosphere">Raios de luz / God rays</option>
+      </select>
+    </div>
+    <div class="field"><label>Estilo visual final</label>
+      <select id="light-grade">
+        <option value="cinematic color grade, advertising photography style">Cinematográfico / Publicitário</option>
+        <option value="documentary realistic color grade">Documentário / Realista</option>
+        <option value="high fashion editorial look">Editorial / High fashion</option>
+        <option value="filmic analog grain aesthetic">Analógico / Grain de filme</option>
+        <option value="clean commercial automotive photography">Automotivo comercial limpo</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="panel-prompt" class="panel">
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem">Configure todas as abas e clique em gerar. O prompt sai em inglês, pronto para ferramentas de geração de imagem.</p>
+  <button class="btn-gen" onclick="generatePrompt()"><i class="ti ti-wand" aria-hidden="true"></i> Gerar prompt</button>
+  
+  <div style="margin-top:2rem">
+    <div class="output-header">
+      <span class="output-label">Prompt gerado</span>
+      <button class="btn-copy" onclick="copyPrompt()"><i class="ti ti-copy" aria-hidden="true"></i> Copiar</button>
+    </div>
+    <div class="output-area" id="prompt-output">O prompt aparece aqui depois de gerar.</div>
+  </div>
+  
+  <div style="margin-top:1.5rem">
+    <div class="output-header">
+      <span class="output-label">Negative prompt (recomendado)</span>
+      <button class="btn-copy" onclick="copyNeg()"><i class="ti ti-copy" aria-hidden="true"></i> Copiar</button>
+    </div>
+    <div class="output-area" id="neg-output">O negative prompt aparece aqui.</div>
+  </div>
+</div>
+</div>
+
+<script>
+var activeEnvTab='externo';
+var activeOficinaType='tradicional';
+
+function switchTab(name,e){
+  document.querySelectorAll('.tabs > .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  e.target.closest('.tab').classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+function switchSubtab(name,e){
+  activeEnvTab=name;
+  document.querySelectorAll('#panel-cena > .subtabs > .subtab').forEach(t=>t.classList.remove('active'));
+  e.target.closest('.subtab').classList.add('active');
+  document.getElementById('subpanel-externo').classList.toggle('active',name==='externo');
+  document.getElementById('subpanel-oficina').classList.toggle('active',name==='oficina');
+  document.getElementById('ext-blue-section').style.display=name==='externo'?'block':'none';
+}
+function switchOficinaType(type,e){
+  activeOficinaType=type;
+  document.querySelectorAll('#subpanel-oficina > .subtabs > .subtab').forEach(t=>t.classList.remove('active'));
+  e.target.closest('.subtab').classList.add('active');
+  document.getElementById('oficina-tradicional').style.display=type==='tradicional'?'block':'none';
+  document.getElementById('oficina-moderna').style.display=type==='moderna'?'block':'none';
+}
+function toggleEl(id,cb){
+  const el=document.getElementById(id);
+  el.classList.toggle('disabled',!cb.checked);
+}
+function toggleCar(){
+  const el=document.getElementById('car-fields');
+  el.classList.toggle('disabled',!document.getElementById('car-enable').checked);
+}
+function updateColorDot(){
+  const sel=document.getElementById('car-color');
+  document.getElementById('car-color-dot').style.background=sel.options[sel.selectedIndex].getAttribute('data-hex')||'#888';
+}
+function updateLightUI(){
+  const isStudio=document.getElementById('light-type').value.includes('studio');
+  document.getElementById('studio-section').style.display=isStudio?'block':'none';
+  document.getElementById('studio-fields').style.display=isStudio?'block':'none';
+}
+function updatePlateBadge(){
+  const sel=document.getElementById('car-plate');
+  const brand=sel.options[sel.selectedIndex].getAttribute('data-brand');
+  const preview=document.getElementById('plate-preview');
+  const none=document.getElementById('plate-none');
+  if(brand){preview.textContent=brand;preview.style.display='inline';none.style.display='none';}
+  else{preview.style.display='none';none.style.display='inline';}
+}
+function val(id){const el=document.getElementById(id);return el?el.value:'';}
+
+function buildEnvString(){
+  if(activeEnvTab==='externo'){
+    const env=val('env-type');
+    const tod=val('time-of-day');
+    const weather=val('weather');
+    const ns=val('negative-space');
+    const blue=val('blue-detail');
+    const blueInt=val('blue-intensity');
+    const parts=[];
+    if(env)parts.push(env);
+    if(tod)parts.push(tod);
+    if(weather)parts.push(weather);
+    if(ns)parts.push(ns);
+    if(blue)parts.push(blue+', '+blueInt);
+    return parts.join(', ');
+  } else {
+    const parts=[];
+    if(activeOficinaType==='tradicional'){
+      parts.push(val('of-trad-loc'));
+      parts.push(val('of-trad-inout'));
+      parts.push(val('of-trad-details'));
+      parts.push(val('of-trad-mood'));
+    } else {
+      parts.push(val('of-mod-area'));
+      parts.push(val('of-mod-light'));
+      parts.push(val('of-mod-finish'));
+      parts.push(val('of-mod-mood'));
+    }
+    parts.push(val('of-neg-space'));
+    parts.push(val('of-blue'));
+    return parts.filter(Boolean).join(', ');
+  }
+}
+
+function generatePrompt(){
+  const parts=[];
+  parts.push('Advertising photography');
+  const grade=val('light-grade');
+  if(grade)parts.push(grade);
+  const env=buildEnvString();
+  if(env)parts.push(env);
+  if(document.getElementById('car-enable').checked){
+    const brand=val('car-brand');
+    const model=val('car-model').trim();
+    const year=val('car-year');
+    const body=val('car-body-type');
+    const color=val('car-color');
+    const finish=val('car-finish');
+    const pos=val('car-position');
+    const state=val('car-state');
+    const plate=val('car-plate');
+    let carStr='';
+    if(brand&&model)carStr=year+' '+brand+' '+model+' '+body;
+    else if(brand)carStr=year+' '+brand+' '+body;
+    else carStr=year+' '+body;
+    carStr+=', '+color+', '+finish+', '+pos+', '+state+', '+plate;
+    parts.push(carStr);
+  }
+  if(document.getElementById('parts-enable').checked){
+    const checked=Array.from(document.querySelectorAll('.part-item:checked')).map(i=>i.value);
+    const custom=val('parts-custom').trim();
+    const arr=val('parts-arrangement');
+    let partsStr=checked.join(', ');
+    if(custom)partsStr+=(partsStr?', ':'')+custom+' (automotive part, product display)';
+    if(partsStr)parts.push(partsStr+', '+arr);
+  }
+  if(document.getElementById('char-enable').checked){
+    const g=val('char-gender'),a=val('char-age'),b=val('char-body'),s=val('char-skin');
+    const l=val('char-look'),h=val('char-hair'),cs=val('char-clothes-style'),cc=val('char-clothes-color');
+    const p=val('char-pose'),ex=val('char-expression');
+    parts.push('featuring a real-looking Brazilian '+g+', '+a+', '+b+', '+s+', '+l+', '+h+', wearing '+cs+' with '+cc+', '+p+', '+ex+', authentic non-model real person appearance');
+  }
+  parts.push(val('cam-type')+', '+val('cam-lens')+', '+val('cam-aperture')+', '+val('cam-angle')+', '+val('cam-frame')+', '+val('cam-motion'));
+  parts.push(val('light-type')+', '+val('light-temp')+', '+val('light-quality'));
+  if(val('light-type').includes('studio'))parts.push(val('studio-scheme')+', '+val('studio-bg'));
+  const rim=val('rimlight');if(rim)parts.push(rim);
+  const flare=val('light-flare');if(flare)parts.push(flare);
+  parts.push('no visible brand logos, no national flags, no Brazilian flag, no signage text, no license plate numbers (except specified text), hyperrealistic, highly detailed, 8K resolution, professional commercial photography');
+  document.getElementById('prompt-output').textContent=parts.filter(Boolean).join(', ');
+  document.getElementById('neg-output').textContent='text, words, letters, brand logo, flag, Brazilian flag, country flag, unspecified license plate text, vehicle lift, hydraulic lift, car elevator, watermark, low quality, blurry, distorted, cartoon, illustration, painting, unrealistic, CGI, 3D render, ugly, deformed, extra limbs, bad anatomy, model-perfect appearance, stock photo look, generic person';
+}
+function copyPrompt(){
+  const t=document.getElementById('prompt-output').textContent;
+  if(t&&t!=='O prompt aparece aqui depois de gerar.')navigator.clipboard.writeText(t);
+}
+function copyNeg(){
+  const t=document.getElementById('neg-output').textContent;
+  if(t&&t!=='O negative prompt aparece aqui.')navigator.clipboard.writeText(t);
+}
+</script>
